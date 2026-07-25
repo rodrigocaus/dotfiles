@@ -68,7 +68,11 @@ export PATH=$PATH:$(go env GOPATH)/bin
 [[ ! ${BLE_VERSION-} ]] || ble-attach
 
 # Google Cloud use Legacy Credentials to support multiple profiles
-export CLOUDSDK_AUTH_CREDENTIAL_FILE_FOR_ADC="$HOME/.config/gcloud/legacy_credentials/$(gcloud config configurations list --filter='is_active=true' --format='value(ACCOUNT)')/adc.json"
+ACTIVE_ACCOUNT=$(gcloud config configurations list --filter='is_active=true' --format='value(ACCOUNT)')
+
+if [ -n "$ACTIVE_ACCOUNT" ]; then
+    export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcloud/legacy_credentials/$ACTIVE_ACCOUNT/adc.json"
+fi
 
 # Added by Antigravity CLI installer
 export PATH="/home/rodrigocaus/.local/bin:$PATH"
