@@ -68,11 +68,14 @@ export PATH=$PATH:$(go env GOPATH)/bin
 [[ ! ${BLE_VERSION-} ]] || ble-attach
 
 # Google Cloud use Legacy Credentials to support multiple profiles
-export CLOUDSDK_AUTH_CREDENTIAL_FILE_FOR_ADC="~/.config/gcloud/legacy_credentials/$(gcloud config configurations list --filter='is_active=true' --format='value(ACCOUNT)')/adc.json"
+export CLOUDSDK_AUTH_CREDENTIAL_FILE_FOR_ADC="$HOME/.config/gcloud/legacy_credentials/$(gcloud config configurations list --filter='is_active=true' --format='value(ACCOUNT)')/adc.json"
 
 # Added by Antigravity CLI installer
 export PATH="/home/rodrigocaus/.local/bin:$PATH"
 
 # Terraform autocomplete
 complete -C /usr/bin/terraform terraform
+
+# Sanitize and deduplicate PATH
+export PATH=$(echo "$PATH" | awk -v RS=':' -v ORS=':' '!seen[$1]++ && NF && system("[ -d " $1 " ]") == 0 {print $1}')
 
