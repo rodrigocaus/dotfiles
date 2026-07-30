@@ -80,6 +80,9 @@ export PATH="/home/rodrigocaus/.local/bin:$PATH"
 # Terraform autocomplete
 complete -C /usr/bin/terraform terraform
 
+# Pipenv with 'pipenv[completion]'
+eval "$(register-python-argcomplete pipenv)"
+
 # Sanitize and deduplicate PATH
 export PATH=$(echo "$PATH" | awk -v RS=':' -v ORS=':' '!seen[$1]++ && NF && system("[ -d " $1 " ]") == 0 {print $1}')
 
