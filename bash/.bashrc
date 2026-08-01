@@ -72,6 +72,10 @@ ACTIVE_ACCOUNT=$(gcloud config configurations list --filter='is_active=true' --f
 
 if [ -n "$ACTIVE_ACCOUNT" ]; then
     export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcloud/legacy_credentials/$ACTIVE_ACCOUNT/adc.json"
+    GCLOUD_PROJECT=$(gcloud config configurations list --filter='is_active=true' --format='value(PROJECT)')
+    if [ -n "$GCLOUD_PROJECT" ]; then
+        export GOOGLE_CLOUD_PROJECT=$GCLOUD_PROJECT
+    fi
 fi
 
 # Added by Antigravity CLI installer
